@@ -85,6 +85,9 @@ h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2;mar
 .cert.quiet{background:rgba(42,31,69,.5)}
 .cert h3{margin-bottom:6px}.cert p{margin:0 0 12px;color:var(--mist)}
 .cert ul{margin:0;padding-left:1.1em;color:#e6e0ea}
+.cert ul.sap{list-style:none;padding:0;display:grid;gap:14px}
+.sap li{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.sap b{font-weight:600;color:var(--moon)}.sap span{color:var(--mist);font-size:15px}
 
 .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px)}
 .contact .say{font-size:clamp(20px,1.9vw,24px);line-height:1.45;margin:0 0 28px;max-width:30ch}
@@ -147,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <h2>I turn messy problems into software people trust.</h2>
         <p class="big">I've built digital banking features with fraud detection and prevention built in, SDKs for web and mobile, and React admin portals that teams use every day.</p>
         <p>My stack runs from React, Angular and Flutter on the front to ASP.NET Core and Node.js APIs behind them, with WebSockets for anything live and CI/CD that ships on every merge. After hours I build my own products and run them on my own Linux server, which keeps me honest about deployment, monitoring and uptime.</p>
-        <p>Lately I've been going deep on generative AI: LLM integrations, MCP servers, AI agents and SAP's Joule Studio.</p>
+        <p>Lately I've been going deep on generative AI and enterprise software. I graduated from the SAP Young Professionals Program in 2026 and hold three SAP certifications, covering generative AI development, end-to-end business processes and Joule Studio.</p>
         <dl class="facts">
           <div><dt>Based in</dt><dd>Amman, Jordan</dd></div>
           <div><dt>Studied</dt><dd>B.Sc. Information Science, Al Hussein Technical University, GPA 3.64</dd></div>
@@ -171,9 +174,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <div class="skills" id="sk"></div>
       <div class="certs">
         <article class="cert">
-          <h3>SAP Certified Joule Studio Developer</h3>
-          <p>C_JSD, earned December 2026</p>
-          <a class="go" href="https://www.credly.com/badges/3f8805f3-eb54-470a-ab17-5395e96d7da0">Verify on Credly</a>
+          <h3>SAP certifications</h3>
+          <p>Graduate of the SAP Young Professionals Program, 2026</p>
+          <ul class="sap">
+            <li><b>SAP Certified Generative AI Developer</b><span>C_AIG, September 2026</span></li>
+            <li><b>SAP Certified Implementation Consultant, End-to-End Business Processes for SAP Business Suite</b><span>C_IEE2E, August 2026</span></li>
+            <li><b>SAP Certified Joule Studio Developer</b><span>C_JSD, December 2026. <a class="go" href="https://www.credly.com/badges/3f8805f3-eb54-470a-ab17-5395e96d7da0">Verify on Credly</a></span></li>
+          </ul>
         </article>
         <article class="cert quiet">
           <h3>Also certified in</h3>
@@ -233,7 +240,7 @@ const skills = [
   ["Mobile and desktop","Flutter, React Native, Kotlin, Swift, Electron, Tauri"],
   ["Data","PostgreSQL, SQL Server, MySQL, Firebase"],
   ["Cloud and DevOps","AWS, Azure DevOps, GitHub Actions, Docker, Linux servers"],
-  ["AI and enterprise","LLM integration, AI agents, MCP, SAP Joule Studio, SAP S/4HANA"]
+  ["AI and enterprise","LLM integration, AI agents, MCP, SAP Generative AI Hub, SAP Joule Studio, SAP Business Suite and S/4HANA, end-to-end business processes"]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 document.getElementById("proj").innerHTML = projects.map(p => `<li><div><h3>${esc(p.n)}</h3><p class="kind">${esc(p.k)}</p></div><div><p>${esc(p.d)}</p><ul class="tags">${p.t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${p.u?`<a class="go" href="${esc(p.u)}">${esc(p.l)}</a>`:""}</div></li>`).join("");
