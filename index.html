@@ -75,18 +75,19 @@ h1 span{display:block;color:var(--navy)}
 .tip b{display:block;font-family:var(--display);font-size:16px}.tip span{color:#c9cbd6}
 
 /* CSS studio: shown first, and kept when WebGL is off */
-.fallback{position:absolute;inset:0;display:grid;place-items:end center;perspective:1100px;transition:opacity .6s ease}
+.fallback{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;perspective:1100px;transition:opacity .6s ease}
 .gl-on .fallback{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-.fallback .me{position:relative;z-index:2;height:min(78%,620px);width:auto;margin-bottom:calc(min(78%,620px)*.06);filter:drop-shadow(0 30px 30px rgba(18,26,44,.18))}
+.fallback .me{position:relative;z-index:2;flex:none;height:78%;max-height:620px;width:auto;margin-bottom:9%;filter:drop-shadow(0 30px 30px rgba(18,26,44,.18))}
 .fallback .plinth{position:absolute;bottom:6%;left:50%;width:min(64%,300px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,#fff,#ecebe6 70%,#d9d6cf);box-shadow:0 18px 30px -12px rgba(18,26,44,.35),0 0 0 2px var(--crimson) inset}
-.ringcss{position:absolute;left:50%;top:44%;width:min(92%,560px);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(74deg);animation:turn 26s linear infinite;z-index:1}
+.ringcss{position:absolute;left:50%;top:44%;width:min(92%,560px);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(74deg);z-index:1}
+@property --s{syntax:"<angle>";inherits:false;initial-value:0deg}
 .ringcss span{position:absolute;left:50%;top:50%;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 13px/1 var(--body);white-space:nowrap;
-  transform:translate(-50%,-50%) rotateZ(var(--a)) translateY(calc(min(92vw,560px)*-.48)) rotateZ(calc(var(--a)*-1)) rotateX(-74deg);box-shadow:0 8px 18px -10px rgba(18,26,44,.4)}
+  transform:translate(-50%,-50%) rotateZ(calc(var(--a) + var(--s))) translateY(calc(var(--r,min(92vw,560px)*.48)*-1)) rotateZ(calc((var(--a) + var(--s))*-1)) rotateX(-74deg);animation:turn 26s linear infinite;box-shadow:0 8px 18px -10px rgba(18,26,44,.4)}
 .ringcss span:nth-child(3n+1){color:var(--crimson)}.ringcss span:nth-child(3n+2){color:var(--navy)}.ringcss span:nth-child(3n){color:#7a5c22}
-@keyframes turn{to{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(360deg)}}
+@keyframes turn{to{--s:360deg}}
 
-@media(max-width:600px){.cta .soc{display:none}.lede{margin:18px 0 22px}.hero-copy .ar{font-size:24px}}
+@media(max-width:600px){.ringcss span{--r:32vw;font-size:12px}.cta .soc{display:none}.lede{margin:18px 0 22px}.hero-copy .ar{font-size:24px}}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:minmax(0,1fr);align-content:start;gap:0}
   .hero-copy{padding-block:6vh 0}
@@ -166,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 @media(max-width:860px){.about,.contact{grid-template-columns:minmax(0,1fr)}.proj>li{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.card{max-width:340px}}
 @media(max-width:600px){.skills,.certs,.facts{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.direct a{transition:none}.ringcss{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.direct a{transition:none}.ringcss span{animation:none}}
 </style>
 </head>
 <body>
