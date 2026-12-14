@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hisham Abulfeilat</title>
-<meta name="claude:search" content="A personal portfolio website for a full-stack software engineer. A bright 3D studio where his HA monogram medallion stands on a pedestal while glossy objects for each of his projects orbit around him; drag to spin them and click one to jump to it. Below are about, projects, skills, certifications and a contact form, in studio white, navy and crimson.">
+<meta name="claude:search" content="A personal portfolio website for a full-stack software engineer. A bright 3D studio where his studio portrait stands in a frame on a pedestal while glossy objects for each of his projects orbit around him; drag to spin them and click one to jump to it. Below are about, projects, skills, certifications and a contact form, in studio white, navy and crimson.">
 <meta name="description" content="Hisham Abulfeilat, full-stack software engineer in Amman, Jordan. Web, mobile and desktop apps, real-time systems and fraud detection.">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="modulepreload" href="assets/studio.js">
+<link rel="preload" href="assets/hisham-suit.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE   Confident and warm, a builder from Amman talking about what he ships.
-   IDEA    "The Studio": a bright studio where Hisham's monogram stands on a pedestal and the things he built orbit him.
+   IDEA    "The Studio": a bright studio where Hisham's framed portrait stands on a pedestal and the things he built orbit him.
    PICTURE A live 3D scene. Each project is a glossy object (chat bubble, ghost, record, paper plane, house, leaf);
            drag to spin them, point at one to see its name, click it to jump to the project.
    COLOUR  Studio white #f5f4f0, ink #121a2c, suit navy #1d3461, tie crimson #a3182f, brass #b8924a, sage #5f8a6b.
@@ -81,6 +82,8 @@ h1 span{display:block;color:var(--navy)}
 .medal b{font-family:var(--display);font-weight:800;color:#fff;font-size:36cqi;line-height:1;letter-spacing:-.02em;margin-top:6%}
 .medal span{font-family:"Reem Kufi",var(--display);color:#d4b06a;font-size:12cqi;line-height:1}
 .fallback .medal{width:min(58%,340px);margin-bottom:22%}
+.fallback .me.framed{position:relative;z-index:2;flex:none;height:auto;width:min(46%,280px);border:12px solid #fff;border-radius:20px;box-shadow:0 30px 50px -24px rgba(18,26,44,.45);margin-bottom:16%}
+.card.full img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:50% 20%}
 .fallback .plinth{position:absolute;bottom:6%;left:50%;width:min(64%,300px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,#fff,#ecebe6 70%,#d9d6cf);box-shadow:0 18px 30px -12px rgba(18,26,44,.35),0 0 0 2px var(--crimson) inset}
 .ringcss{position:absolute;left:50%;top:44%;width:min(92%,560px);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(74deg);z-index:1}
@@ -205,11 +208,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         </div>
         <p class="hint"><kbd>Drag</kbd> to spin my projects, click one to jump to it</p>
       </div>
-      <div class="stage" id="stage">
+      <div class="stage" id="stage" data-photo="assets/hisham-suit.webp" data-mode="frame" data-fig-h="1.95">
         <div class="fallback" aria-hidden="true">
           <div class="ringcss"><span style="--a:0deg">Jovo</span><span style="--a:60deg">GhostForge</span><span style="--a:120deg">VinylCut</span><span style="--a:180deg">Peregrine</span><span style="--a:240deg">EstateHub</span><span style="--a:300deg">CFP</span></div>
           <div class="plinth"></div>
-          <div class="medal"><b>HA</b><span lang="ar">هشام</span></div>
+          <img class="me framed" src="assets/hisham-suit.webp" alt="" width="640" height="800" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -217,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
   <section class="band" id="about">
     <div class="wrap about">
-      <div class="card mono" id="card"><div class="medal" aria-hidden="true"><b>HA</b><span lang="ar">هشام</span></div><div class="badge"><b>Hisham Abulfeilat</b>Amman, Jordan</div></div>
+      <div class="card full" id="card"><img src="assets/hisham-suit.webp" alt="Hisham Abulfeilat in a navy suit" width="640" height="800" loading="lazy"><div class="badge"><b>Hisham Abulfeilat</b>Amman, Jordan</div></div>
       <div>
         <p class="eyebrow">About</p>
         <h2>I turn messy problems into software people trust.</h2>
